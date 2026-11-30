@@ -16,7 +16,8 @@ Open this repository in your IDE/agent and give a prompt like:
 > - **Base package:** `com.acme.billing`
 > - **First bounded context:** `invoice` (replace the sample `order` context)
 > - **Database name:** `billing_db`
-> - **Keep:** PostgreSQL, Flyway, jOOQ, Kafka Transactional Outbox"
+> - **Migrations:** `Flyway` (default) or `Liquibase`
+> - **Keep:** PostgreSQL, jOOQ, Kafka Transactional Outbox"
 
 The agent will follow [AGENTS.md](AGENTS.md) to rename all Maven coordinates, packages, configs, migrations, and ArchUnit rules, and scaffold your first bounded context.
 
@@ -32,6 +33,7 @@ The agent will follow [AGENTS.md](AGENTS.md) to rename all Maven coordinates, pa
 | `app_db` / `app_user` / `app_password` | `docker-compose.yml`, `application.yml` | Your DB name & local credentials |
 | `project-postgres` / `project-kafka` | `docker-compose.yml` `container_name` | Your project container names |
 | `order` | Sample bounded context across all modules, `V1__init_order_and_outbox.sql`, `OrderBeanConfig.kt`, `OrderEndToEndTest.kt` | Your first bounded context (or keep as reference while building yours) |
+| `Flyway` (`db/migration/`) | `bootstrap/pom.xml`, `application.yml`, `db/migration/V1__*.sql` | Keep Flyway (default), or ask the agent to switch to **Liquibase** (`db/changelog/`) |
 
 ---
 

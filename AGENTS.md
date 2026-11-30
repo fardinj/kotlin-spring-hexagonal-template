@@ -40,6 +40,7 @@ Ensure you have (or ask the user if missing):
 - `basePackage` (usually equals `groupId`, e.g. `com.acme.billing`)
 - `projectName` & `dbName` (replaces `Project Monolith Template`, `project-monolith`, `app_db`)
 - **First bounded context** (e.g. `invoice`, `wallet`, `booking`) and whether to **replace** or **keep** the sample `order` vertical slice.
+- **Database migration tool:** **Flyway** (default) or **Liquibase**.
 - Whether Kafka (`app-messaging` + `infra-messaging`) and `infra-external` are needed immediately or kept as stubs.
 
 ### Step 2: Update Maven Coordinates (`pom.xml`)
@@ -63,6 +64,10 @@ In all 9 modules (`src/main/kotlin` and `src/test/kotlin`):
 - `bootstrap/src/main/resources/application.yml`: update `spring.application.name`, `DB_NAME`, and `app.kafka.topics.*`.
 - `docker-compose.yml`: update `container_name` prefixes and `POSTGRES_DB`.
 - `bootstrap/src/main/resources/db/migration/V1__init_order_and_outbox.sql`: keep `outbox_messages`, and replace/rename `orders` and `order_lines` if replacing the `order` sample.
+- **If the user chooses Liquibase instead of Flyway:**
+  1. In `bootstrap/pom.xml`, replace `flyway-core` and `flyway-database-postgresql` with `org.liquibase:liquibase-core`.
+  2. In `bootstrap/src/main/resources/application.yml`, replace `spring.flyway` with `spring.liquibase.change-log: classpath:db/changelog/db.changelog-master.yaml`.
+  3. Remove `db/migration/` and create `bootstrap/src/main/resources/db/changelog/db.changelog-master.yaml` plus `001-init-<context>-and-outbox.sql` (including `outbox_messages`).
 
 ### Step 5: Replace or Adapt Sample Bounded Context (`order`)
 If replacing `order` with the user's first context `<context>`:
